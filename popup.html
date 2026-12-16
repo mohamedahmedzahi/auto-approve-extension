@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Auto Approve</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="logo"><span class="bolt">&#9889;</span> Auto Approve</div>
+    <span id="statusDot" class="dot"></span>
+  </header>
+
+  <p id="stateText" class="state">Loading&hellip;</p>
+
+  <label class="row">
+    <span class="row-text"><b>Enable Auto Approve</b><small>Everywhere</small></span>
+    <input type="checkbox" id="masterToggle" class="switch">
+  </label>
+
+  <label class="row">
+    <span class="row-text"><b>This site</b><small id="siteLabel">&hellip;</small></span>
+    <input type="checkbox" id="siteToggle" class="switch">
+  </label>
+
+  <label class="row">
+    <span class="row-text"><b>Safe mode</b><small>Skip pay / delete actions</small></span>
+    <input type="checkbox" id="safeToggle" class="switch">
+  </label>
+
+  <label class="row">
+    <span class="row-text"><b>Auto-leave dialogs</b><small>No &ldquo;Leave site?&rdquo; popups</small></span>
+    <input type="checkbox" id="leaveToggle" class="switch">
+  </label>
+
+  <div class="stats">
+    <div class="stat"><span id="statTotal">0</span><small>auto-approved</small></div>
+  </div>
+
+  <div class="recent">
+    <h4>Recent</h4>
+    <ul id="recentList"></ul>
+  </div>
+
+  <footer>
+    <button id="openOptions" class="btn">Settings</button>
+    <a id="repoLink" href="#" target="_blank" rel="noreferrer">GitHub</a>
+  </footer>
+
+  <script src="lib/rules.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
