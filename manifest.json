@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Approve",
+  "version": "1.0.0",
+  "description": "Automatically approves confirmation dialogs, consent banners and permission popups on the web - no more waiting for manual approval.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Auto Approve"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["lib/rules.js", "content.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["injected.js"], "matches": ["http://*/*", "https://*/*"] }
+  ]
+}
